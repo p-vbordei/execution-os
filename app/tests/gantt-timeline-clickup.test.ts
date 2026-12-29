@@ -153,7 +153,7 @@ describe('ClickUp Gantt / Timeline & Dependency Connector Engine E2E Suite', () 
     });
 
     browser = await puppeteer.launch({
-      executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+      executablePath: (process.env.CHROME_PATH || ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find((p) => fs.existsSync(p))!),
       args: ['--no-sandbox', '--disable-setuid-sandbox', '--headless=new'],
       defaultViewport: { width: 1440, height: 900 }
     });
