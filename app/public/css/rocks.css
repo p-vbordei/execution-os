@@ -1,0 +1,1205 @@
+/* ==========================================================================
+   EOS ROCKS LUXURY DEVELOPER-GRADE STYLES (MATCHING SUCCESS.CO 1:1)
+   ========================================================================== */
+
+#panel-rocks {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background: var(--bg-app, #13141c);
+  color: var(--text-primary, #c0caf5);
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  font-family: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* --- Top Header Bar --- */
+/* --- Header Layout (Two Rows Matching Screenshot 16.25.09) --- */
+.rocks-header-bar {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 28px 12px;
+  background: var(--bg-sidebar, #1a1b26);
+  border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.07));
+  flex-shrink: 0;
+  gap: 14px;
+}
+
+.rocks-header-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.rocks-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rocks-brand-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rocks-title-text {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: var(--text-primary);
+}
+
+.rocks-count-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.rocks-header-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* --- Row 2: Filter and Controls Bar --- */
+.rocks-header-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.rocks-filter-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rocks-filter-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Filter Chip: Team is [LT] Leadership Team ✕ */
+.rocks-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.rocks-filter-chip-label {
+  color: var(--text-secondary);
+}
+
+.rocks-filter-chip-badge {
+  background: #6366f1;
+  color: var(--text-primary);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.rocks-filter-chip-text {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.rocks-filter-chip-close {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+  margin-left: 2px;
+}
+
+.rocks-filter-chip-close:hover {
+  color: var(--text-primary);
+}
+
+/* Search Box */
+.rocks-search-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.rocks-search-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  font-size: 12px;
+  padding: 6px 10px 6px 28px;
+  border-radius: 6px;
+  outline: none;
+  width: 140px;
+  transition: all 0.2s ease;
+}
+
+.rocks-search-input:focus {
+  width: 200px;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #E85D2A;
+}
+
+.rocks-search-icon {
+  position: absolute;
+  left: 9px;
+  pointer-events: none;
+  color: var(--text-muted);
+}
+
+.rocks-select-control {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.15s ease;
+}
+
+.rocks-select-control:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.rocks-btn-orange {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  background: var(--brand-amber, #E85D2A);
+  color: var(--brand-ink, #ffffff);
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 2px 10px var(--brand-amber-tint, rgba(232, 93, 42, 0.25));
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.rocks-btn-orange:hover {
+  background: var(--brand-amber-hover, #f06b38);
+  transform: translateY(-1px);
+}
+
+.rocks-btn-icon {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.rocks-btn-icon:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+/* --- Content Container --- */
+.rocks-content-container {
+  flex: 1;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* --- Group Section --- */
+.rocks-group-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rocks-group-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.1px;
+}
+
+.rocks-group-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.rocks-group-badge {
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  padding: 1px 7px;
+  border-radius: 9999px;
+}
+
+/* --- Rocks Table List --- */
+.rocks-list-card {
+  background: var(--bg-surface-elevated, #1d2125);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  overflow: visible;
+}
+
+.rocks-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 140px 110px 80px 180px 36px;
+  align-items: center;
+  padding: 11px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  gap: 12px;
+  transition: background 0.15s ease;
+  font-size: 13px;
+  position: relative;
+}
+
+.rocks-row:last-child {
+  border-bottom: none;
+}
+
+.rocks-row:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+/* --- Status Pill Badges --- */
+.rock-status-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.rock-status-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+  background: transparent;
+}
+
+.rock-status-btn.on_track {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.rock-status-btn.off_track {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.rock-status-btn.complete {
+  color: var(--text-secondary);
+  background: rgba(148, 163, 184, 0.1);
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.rock-status-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 1000;
+  background: var(--bg-modal, var(--bg-surface-elevated, #181b1f));
+  border: 1px solid var(--border-default, rgba(255, 255, 255, 0.12));
+  border-radius: 6px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  padding: 4px;
+  display: none;
+  min-width: 120px;
+}
+
+.rock-status-menu.show {
+  display: block;
+}
+
+.rock-status-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-primary, #e2e8f0);
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+}
+
+.rock-status-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* --- Rock Title & Info Icon --- */
+.rock-title-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.rock-title-text {
+  font-weight: 500;
+  color: #f8fafc;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rock-title-text:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.rock-info-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.rock-info-btn:hover {
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* --- Milestone Node Chain (Progress Graph Matching Screenshot 16.25.09) --- */
+.rocks-milestone-chain {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rocks-milestone-chain.empty {
+  visibility: hidden;
+}
+
+.rocks-milestone-pct {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  min-width: 26px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.rocks-node-chain-track {
+  display: flex;
+  align-items: center;
+}
+
+.node-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.node-dot.node-completed {
+  background: #10b981;
+  border: 1.5px solid #10b981;
+}
+
+.node-dot.node-pending {
+  background: transparent;
+  border: 1.5px solid #64748b;
+}
+
+.node-dot.node-alert {
+  background: #ef4444;
+  border: 1.5px solid #ef4444;
+}
+
+.node-line {
+  width: 14px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.18);
+  flex-shrink: 0;
+}
+
+.node-line.completed {
+  background: #10b981;
+}
+
+/* --- Company Rock Badge --- */
+.rock-company-pill {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.rock-date-cell {
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.rock-owner-cell {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rock-owner-cell-interactive {
+  cursor: pointer;
+  padding: 4px 8px;
+  margin: -4px -8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.rock-owner-cell-interactive:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(232, 93, 42, 0.35);
+}
+
+.rock-owner-caret {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-left: auto;
+  transition: color 0.15s, transform 0.15s;
+}
+
+.rock-owner-cell-interactive:hover .rock-owner-caret {
+  color: #E85D2A;
+}
+
+.rock-owner-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* --- Actions Cell & Dropdown Menu --- */
+.rock-actions-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.rock-more-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.rock-more-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.rock-action-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 1000;
+  background: var(--bg-modal, #181b1f);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+  padding: 5px;
+  display: none;
+  min-width: 180px;
+}
+
+.rock-action-dropdown.show {
+  display: block;
+}
+
+.rock-action-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: 5px;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  transition: all 0.12s ease;
+}
+
+.rock-action-menu-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+
+.rock-action-menu-item.text-danger:hover {
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+}
+
+/* --- Slide-Over / Modal: Milestones Detail View --- */
+.rocks-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.rocks-modal-overlay.open {
+  display: flex;
+}
+
+.rocks-modal-card {
+  background: var(--bg-modal, #181b1f);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: rocksModalIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes rocksModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.rocks-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.rocks-modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rocks-modal-close {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.rocks-modal-close:hover {
+  color: var(--text-primary);
+}
+
+.rocks-modal-body {
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rocks-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rocks-form-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+.rocks-input,
+.rocks-textarea,
+.rocks-select {
+  background: var(--bg-surface-elevated, #1d2125);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease;
+  font-family: inherit;
+}
+
+.rocks-input:focus,
+.rocks-textarea:focus,
+.rocks-select:focus {
+  border-color: #E85D2A;
+}
+
+.rocks-date-shortcuts {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.rocks-shortcut-btn {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.rocks-shortcut-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+/* --- Detail View Milestones List --- */
+.rock-detail-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-wrap: wrap;
+}
+
+.milestones-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.milestones-title {
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+}
+
+.milestones-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #10b981;
+}
+
+.milestones-progress-bar {
+  width: 60px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.milestones-progress-fill {
+  height: 100%;
+  background: #10b981;
+}
+
+.milestone-item-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--bg-surface-elevated, #1d2125);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  margin-top: 6px;
+}
+
+.milestone-checkbox {
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  accent-color: #10b981;
+}
+
+.milestone-title-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 12.5px;
+  outline: none;
+}
+
+.milestone-item-row.completed .milestone-title-input {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.milestone-date-tag {
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.milestone-del-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px;
+}
+
+.milestone-del-btn:hover {
+  color: #ef4444;
+}
+
+/* --- Inline Add Milestone --- */
+.add-milestone-box {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* --- Comments Section --- */
+.rocks-comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.rocks-comment-card {
+  background: #111320;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.rocks-comment-meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-secondary);
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.rocks-comment-input-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* --- Drop to Issues Banner Button --- */
+.btn-drop-issues {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #f87171;
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 11px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.btn-drop-issues:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: #ef4444;
+}
+
+/* Print Styles */
+@media print {
+  #panel-rocks {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .rocks-header-controls,
+  .rocks-btn-orange,
+  .rocks-btn-icon,
+  .btn-drop-issues,
+  .sidebar,
+  .header-bar {
+    display: none !important;
+  }
+  .rocks-list-card,
+  .rocks-row {
+    border-color: #e2e8f0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
+
+/* --- Interactive Owner Pill in Detail Modal --- */
+.rock-detail-owner-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.rock-detail-owner-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(232, 93, 42, 0.4);
+  color: var(--text-primary);
+}
+
+.rock-owner-avatar-sm {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* --- Interactive Rock Assignee Picker Popover --- */
+.rock-assignee-picker-popover {
+  position: absolute;
+  z-index: 99999;
+  width: 290px;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: rockPopoverFadeIn 0.15s ease-out;
+}
+
+@keyframes rockPopoverFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rock-assignee-picker-header {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.95);
+}
+
+.rock-assignee-picker-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.rock-assignee-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  line-height: 1;
+  transition: all 0.12s;
+}
+
+.rock-assignee-close-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.rock-assignee-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 12px;
+  outline: none;
+  transition: all 0.15s;
+}
+
+.rock-assignee-search-input:focus {
+  border-color: #E85D2A;
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 0 0 2px rgba(232, 93, 42, 0.2);
+}
+
+.rock-assignee-list {
+  max-height: 250px;
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rock-assignee-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+  user-select: none;
+  border: 1px solid transparent;
+}
+
+.rock-assignee-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.rock-assignee-item.selected {
+  background: rgba(232, 93, 42, 0.15);
+  border-color: rgba(232, 93, 42, 0.35);
+}
+
+.rock-assignee-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.rock-assignee-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.rock-assignee-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rock-assignee-role {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rock-assignee-check {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- Task Drawer EOS Rock Configuration Card --- */
+.drawer-rock-config-card {
+  background: rgba(232, 93, 42, 0.07);
+  border: 1px solid rgba(232, 93, 42, 0.28);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-top: 10px;
+  margin-bottom: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: rockCardSlideDown 0.18s ease-out;
+}
+
+@keyframes rockCardSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.drawer-rock-config-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid rgba(232, 93, 42, 0.15);
+  padding-bottom: 8px;
+}
+
+.rock-config-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #E85D2A;
+  background: rgba(232, 93, 42, 0.16);
+  border: 1px solid rgba(232, 93, 42, 0.35);
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.drawer-rock-properties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 1180px) {
+  .rocks-row { grid-template-columns: 110px minmax(140px, 1fr) 90px 90px 70px 130px 28px; gap: 8px; padding: 12px; }
+}
+
+@media (max-width: 900px) {
+  .rocks-header-bar { padding: 16px; }
+  .rocks-content-area { padding: 16px; }
+  .rocks-header-top-row { gap: 12px; }
+  .rocks-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 32px; gap: 12px 8px; }
+  .rock-title-cell { grid-column: 1 / -1; grid-row: 1; min-width: 0; }
+  .rock-title-text { white-space: normal; overflow-wrap: anywhere; }
+  .rock-status-dropdown { grid-column: 1; grid-row: 2; }
+  .rocks-row > div:nth-child(3) { grid-column: 2; grid-row: 2; }
+  .rocks-row > div:nth-child(4) { grid-column: 1; grid-row: 3; }
+  .rock-owner-cell { grid-column: 2; grid-row: 3; min-width: 0; }
+  .rock-date-cell { grid-column: 1; grid-row: 4; }
+  .rock-actions-cell { grid-column: 3; grid-row: 2 / 5; align-self: end; }
+  .rock-owner-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rocks-search-input:focus { width: 160px; }
+}
+
+@media (max-width: 680px) {
+  .add-milestone-box { flex-wrap: wrap; }
+  .add-milestone-box input[type="text"] { flex-basis: 100% !important; }
+}

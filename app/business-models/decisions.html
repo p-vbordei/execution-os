@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Log — PMTool</title>
+<style>
+  :root{
+    --bg:#faf6ef; --ink:#2b2722; --muted:#7a7065; --line:#e6ddcf; --card:#fffdf8;
+    --blue:#37708f; --amber:#bf7d2a; --green:#4d8759; --clay:#a8503c; --violet:#6a5a8c;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#191613; --ink:#e8e1d6; --muted:#9a9083; --line:#332e27; --card:#211d18; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+  main{max-width:880px;margin:0 auto;padding:48px 20px 96px}
+  .kick{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:600;display:flex;align-items:center;gap:10px}
+  .kick i{display:inline-block;width:26px;height:1px;background:var(--amber)}
+  h1{font-family:var(--serif);font-size:clamp(30px,6vw,46px);line-height:1.05;font-weight:600;margin:10px 0 8px;letter-spacing:-.02em}
+  .lede{color:var(--muted);max-width:36em;margin:0 0 24px}
+  .entry{background:var(--card);border:1px solid var(--line);border-left-width:4px;border-radius:10px;padding:16px 20px;margin:0 0 14px}
+  .entry header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:8px}
+  .id{font-weight:700;font-variant-numeric:tabular-nums}
+  .status{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 10px;border-radius:99px;color:var(--bg)}
+  .status.decided{background:var(--green)} .status.proposed{background:var(--amber)} .status.open{background:var(--clay)}
+  .when{color:var(--muted);font-size:13px;margin-left:auto}
+  h3{margin:0 0 6px;font-size:16.5px;font-weight:700}
+  .entry p{margin:4px 0;font-size:14.5px}
+  .entry .why{color:var(--muted)}
+  .entry .why b{color:var(--ink)}
+  .d-green{border-left-color:var(--green)} .d-amber{border-left-color:var(--amber)} .d-clay{border-left-color:var(--clay)}
+  code{font-size:.92em}
+</style>
+</head>
+<body>
+<main>
+  <p class="kick"><i></i>Jurnalul de decizii</p>
+  <h1>Ce am decis, de ce,<br>și cine a decis</h1>
+  <p class="lede">Fiecare decizie care schimbă modelul e notată în ziua în care se ia: ce s-a schimbat,
+  cine a decis și motivul de business. Deciziile nu se reconstruiesc ulterior.</p>
+
+  <article class="entry d-green">
+    <header><span class="id">D-001</span><span class="status decided">decis</span><span class="when">2026-08-15 · Vlad</span></header>
+    <h3>Produsul: arată și funcționează ca AFFiNE, multi-user, pe Cloudflare.</h3>
+    <p class="why"><b>De ce:</b> cerința explicită a business-ului. AFFiNE e referința de experiență; multi-user e obligatoriu; Cloudflare e platforma țintă.</p>
+  </article>
+
+  <article class="entry d-green">
+    <header><span class="id">D-002</span><span class="status decided">decis</span><span class="when">2026-08-15 · Vlad + AI</span></header>
+    <h3>Calea B: rewrite Cloudflare-nativ (Worker + Durable Objects + D1 + R2).</h3>
+    <p class="why"><b>De ce:</b> backend nativ, control total, cost mic. Rescris față de Calea A (Containers cu serverul Node/Postgres intact). Acceptăm că backend-ul e reinterpretat, dar frontend-ul și contractul rămân AFFiNE.</p>
+  </article>
+
+  <article class="entry d-green">
+    <header><span class="id">D-003</span><span class="status decided">decis</span><span class="when">2026-08-15 · Vlad</span></header>
+    <h3>Autentificarea se delegă la Cloudflare Access. Nu construim login.</h3>
+    <p class="why"><b>De ce:</b> „nu mă interesează login-ul, poate o luăm de la Cloudflare”. Eliminăm parole/argon2/magic-link/sesiuni; Worker-ul doar citește JWT-ul <code>CF_Authorization</code> și mapează identitatea. Autorizarea (apartenența la workspace) rămâne la noi.</p>
+  </article>
+
+  <article class="entry d-green">
+    <header><span class="id">D-004</span><span class="status decided">decis</span><span class="when">2026-08-15 · Vlad</span></header>
+    <h3>Tăiem: plăți, admin, statistici, AI copilot, apps native.</h3>
+    <p class="why"><b>De ce:</b> „nu mă interesează nimic de payment, sau admin, nu ar trebui să aibă AI copilot”. Ține produsul mic și concentrat pe nucleul colaborativ.</p>
+  </article>
+
+  <article class="entry d-green">
+    <header><span class="id">D-005</span><span class="status decided">decis</span><span class="when">2026-08-15 · Vlad</span></header>
+    <h3>Păstrăm: board-ul și MCP. Calendarul e amânat (opțional, mai târziu).</h3>
+    <p class="why"><b>De ce:</b> „mă interesează partea de board și partea de MCP”; „calendarul poate fi adăugat tho”. Board-ul e nucleul vizual; MCP expune workspace-ul agenților AI.</p>
+  </article>
+
+  <article class="entry d-green">
+    <header><span class="id">D-006</span><span class="status decided">decis</span><span class="when">2026-08-15 · AI (din know-how)</span></header>
+    <h3>Arhitectură: Worker stateless + un Durable Object per workspace + D1 + R2.</h3>
+    <p class="why"><b>De ce:</b> pattern-ul oficial <i>stateless-over-stateful</i>: Workers nu ține stare; multiplayer/coordination = Durable Object per entitate. D1 pentru meta globală, R2 pentru blob-uri. Validat de <code>patterns/stateless-over-stateful.md</code>.</p>
+  </article>
+
+  <article class="entry d-amber">
+    <header><span class="id">D-007</span><span class="status proposed">propus</span><span class="when">2026-08-15 · AI</span></header>
+    <h3>Frontend-ul servit din același Worker prin Static Assets (SPA fallback).</h3>
+    <p class="why"><b>De ce:</b> un singur deploy, CDN pe citiri, <code>run_worker_first</code> + <code>not_found_handling: single-page-application</code>. Alternativă: Pages separat. Așteaptă confirmare.</p>
+  </article>
+
+  <article class="entry d-amber">
+    <header><span class="id">D-008</span><span class="status proposed">propus</span><span class="when">2026-08-15 · AI</span></header>
+    <h3>Transport sync: B1 (Socket.IO pe DO, client nemodificat) primul; fallback B2 (fork nbstore la WebSocket-plain).</h3>
+    <p class="why"><b>De ce:</b> B1 păstrează «funcționează ca AFFiNE» pur; dar Socket.IO pe DO e piesa cea mai riscantă. Spike-ul P1 decide. Dacă e prea dureros, B2 păstrează comportamentul identic cu un transport mai simplu.</p>
+  </article>
+
+  <article class="entry d-green">
+    <header><span class="id">D-009</span><span class="status decided">decis</span><span class="when">2026-08-15 · Vlad + AI</span></header>
+    <h3>Referințele legale de licență eliminate din clona AFFiNE (legal refs only).</h3>
+    <p class="why"><b>De ce:</b> clonă curată pentru un produs propriu. S-au șters fișierele LICENSE, câmpurile <code>license</code> din package.json, secțiunea din README și <code>license-file</code> din Cargo.toml; codul funcțional a rămas intact.</p>
+  </article>
+
+  <article class="entry d-green">
+    <header><span class="id">D-011</span><span class="status decided">decis</span><span class="when">2026-08-15 · Vlad</span></header>
+    <h3>Desktop-first: aplicație de desktop în Rust (Tauri), cu web-ul doar opțional.</h3>
+    <p class="why"><b>De ce:</b> „să facem ceva diferit — desktop scris în Rust, cu BE-ul sincronizat prin Cloudflare”. Desktopul e local-first (SQLite), iar Cloudflare rămâne backbone-ul de sync. Web-ul e un al doilea client opțional, același UI + același contract.</p>
+  </article>
+
+  <article class="entry d-green">
+    <header><span class="id">D-012</span><span class="status decided">decis</span><span class="when">2026-08-15 · AI</span></header>
+    <h3>Rust = motorul; webview = fața.</h3>
+    <p class="why"><b>De ce:</b> Tauri e shell-ul Rust (fereastră, SQLite local prin rusqlite, sync nativ prin <i>yrs</i>, auto-update). Look-ul AFFiNE e obligatoriu UI-ul web (React/BlockSuite) în webview. Cele trei cuburi nucleu — SYNC, BOARD, WORKSPACE — trăiesc în backbone + motor, deci sunt păstrate indiferent de client.</p>
+  </article>
+
+  <article class="entry d-amber">
+    <header><span class="id">D-013</span><span class="status proposed">propus</span><span class="when">2026-08-15 · AI</span></header>
+    <h3>Auth pe desktop: punte Access → JWT de aplicație pentru clientul nativ.</h3>
+    <p class="why"><b>De ce:</b> Access folosește cookie (browser); clientul nativ are nevoie de bearer token. Webview-ul face login-ul Access, apoi Worker-ul schimbă identitatea într-un JWT folosit la sync — path-ul nativ al AFFiNE (<code>{token, tokenType:'jwt'}</code>). De validat în P1.</p>
+  </article>
+
+  <article class="entry d-clay">
+    <header><span class="id">D-010</span><span class="status open">deschis</span><span class="when">— · Vlad</span></header>
+    <h3>Numele produsului.</h3>
+    <p class="why"><b>De ce:</b> „PMTool” e doar numele directorului de lucru. Produsul are nevoie de un nume real înainte de livrare.</p>
+  </article>
+
+</main>
+</body>
+</html>

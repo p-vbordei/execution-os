@@ -1,0 +1,28 @@
+// wrangler.jsonc.example — safe template. Copy to wrangler.jsonc and fill secrets.
+// NEVER commit the real wrangler.jsonc with passwords or tokens.
+{
+  "name": "pmtool",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-01-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "pmtool",
+      "database_id": "<d1-database-id>"
+    }
+  ],
+  // Production R2 bucket for attachments/avatars (code uses env.BLOBS).
+  // Create it once: wrangler r2 bucket create vollko-pmtool-blobs
+  "r2_buckets": [
+    {
+      "binding": "BLOBS",
+      "bucket_name": "vollko-pmtool-blobs"
+    }
+  ],
+  "vars": {
+    "APP_NAME": "PMTool",
+    "SMTP_HOST": "smtp.example.com",
+    "SMTP_PORT": "465",
+    "SMTP_USER": "<smtp-user>"
+  }
+}

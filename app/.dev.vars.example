@@ -1,0 +1,3 @@
+# .dev.vars.example — local dev secrets. Copy to .dev.vars (gitignored).
+# NEVER commit the real .dev.vars.
+SMTP_PASS=<smtp-app-password>

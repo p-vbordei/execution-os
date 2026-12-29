@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "pmtool": {
+      "command": "node",
+      "args": ["./bin/pmtool-mcp.js"],
+      "env": {
+        "PMTOOL_URL": "https://execution-os.example.com",
+        "PMTOOL_WORKSPACE_ID": "ws_main",
+        "PMTOOL_USER_EMAIL": "founder@vollko.example",
+        "PMTOOL_USER_NAME": "Vlad"
+      }
+    }
+  }
+}

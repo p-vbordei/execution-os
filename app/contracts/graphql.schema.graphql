@@ -1,0 +1,141 @@
+# PMTool — GraphQL contract (L2 Meso)
+#
+# The MINIMAL GraphQL surface the AFFiNE frontend (nbstore) requires.
+# Transport: POST /graphql  { operationName, variables, query }  (header: x-operation-name)
+# Multipart: `setBlob` uses the GraphQL multipart-upload spec (`Upload!`).
+#
+# Doc BODIES are NOT here — they sync over the Socket.IO `space:*` contract
+# (see sync-protocol.md). GraphQL carries only identity, workspace listing,
+# doc METADATA, and blob orchestration.
+#
+# Source of truth: packages/common/graphql/src/graphql/index.ts (AFFiNE 0.27.0).
+# Everything in `@deprecated(cut)` is intentionally NOT implemented (payments/admin/AI).
+
+scalar Upload
+scalar DateTime
+scalar JSON
+
+# ─────────────────────────────── Types ───────────────────────────────
+
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  avatarUrl: String
+  createdAt: DateTime!
+}
+
+type ServerConfig {
+  version: String!
+  type: ServerType!          # "selfhosted"
+  features: [ServerFeature!]!  # e.g. [] — no Copilot, no Indexer at first
+  initialized: Boolean!
+}
+enum ServerType { selfhosted }
+enum ServerFeature { Indexer Copilot }
+
+type Workspace {
+  id: ID!
+  initialized: Boolean!
+  team: Boolean!
+  owner: User
+  public: Boolean!
+  createdAt: DateTime!
+}
+
+type DocMeta {
+  id: ID!
+  title: String
+  mode: DocMode
+  public: Boolean!
+  summary: String
+  defaultRole: DocRole
+}
+enum DocMode { page edgeless }
+enum DocRole { reader writer owner }
+
+type DocMetaDetail {
+  createdAt: DateTime
+  updatedAt: DateTime
+  createdBy: User
+  updatedBy: User
+}
+
+type BlobMeta {
+  key: String!
+  size: Int!
+  mime: String!
+  createdAt: DateTime!
+}
+
+type BlobUploadInit {
+  method: BlobUploadMethod!   # always GRAPHQL for the minimal path
+  alreadyUploaded: Boolean!
+  uploadUrl: String
+  uploadId: String
+  partSize: Int
+}
+enum BlobUploadMethod { GRAPHQL PRESIGNED MULTIPART }
+
+type HistoryEntry {
+  timestamp: DateTime!
+  editor: User
+}
+
+# ─────────────────────────────── Query ───────────────────────────────
+
+type Query {
+  # identity
+  getCurrentUser: User
+
+  # server
+  serverConfig: ServerConfig!
+
+  # workspaces
+  getWorkspaces: [Workspace!]!
+  getWorkspace(id: ID!): Workspace
+
+  # doc metadata (body comes via sync socket, not here)
+  getWorkspacePageById(workspaceId: ID!, pageId: ID!): DocMeta
+  getWorkspacePageMetaById(id: ID!, pageId: ID!): DocMetaDetail
+  getDocSummary(workspaceId: ID!, docId: ID!): String
+  listHistory(workspaceId: ID!, docId: ID!): [HistoryEntry!]!
+  getDocRolePermissions(workspaceId: ID!, docId: ID!): DocRole
+
+  # sharing / public
+  getWorkspacePublicById(id: ID!): Boolean!
+  getWorkspacePublicPages(id: ID!): [DocMeta!]!
+
+  # blobs
+  listBlobs(workspaceId: ID!): [BlobMeta!]!
+  workspaceBlobQuota(workspaceId: ID!): Int!
+}
+
+# ────────────────────────────── Mutation ─────────────────────────────
+
+type Mutation {
+  # workspaces
+  createWorkspace: Workspace!
+  deleteWorkspace(id: ID!): Boolean!
+
+  # sharing
+  publishPage(workspaceId: ID!, pageId: ID!, public: Boolean!): DocMeta!
+  setWorkspacePublicById(id: ID!, public: Boolean!): Boolean!
+
+  # history
+  recoverDoc(workspaceId: ID!, docId: ID!, timestamp: DateTime!): Boolean!
+
+  # blobs — minimal path: createBlobUpload returns method=GRAPHQL, then setBlob
+  createBlobUpload(workspaceId: ID!, key: String!, size: Int!, mime: String!): BlobUploadInit!
+  setBlob(workspaceId: ID!, key: String!, blob: Upload!, mime: String!): Boolean!
+  deleteBlob(workspaceId: ID!, key: String!): Boolean!
+  releaseDeletedBlobs(workspaceId: ID!): Boolean!
+}
+
+# ─────────────────────────────── CUT ─────────────────────────────────
+# Deliberately absent (business decision — see decisions.html):
+#   • AI / Copilot sessions, actions, jobs
+#   • Billing: Stripe customers, invoices, subscriptions, licenses
+#   • Admin stats, quota dashboards, telemetry
+#   • Calendar (deferred capability — cube CALENDAR, later)
+#   • PRESIGNED / MULTIPART blob upload paths (GRAPHQL-only is sufficient)

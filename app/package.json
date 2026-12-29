@@ -1,0 +1,39 @@
+{
+  "name": "pmtool",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PMTool \u2014 Multi-user real-time workspace & board running on Cloudflare Isolates (Workers, Durable Objects, D1, R2, MCP)",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "db:migrate:local": "wrangler d1 execute vollko-pmtool-db --local --file=./schema.sql",
+    "e2e:live": "node scripts/live-e2e.mjs",
+    "e2e:ui": "node scripts/live-ui-e2e.cjs",
+    "e2e:refinement": "node scripts/refinement-e2e.cjs",
+    "e2e:dialogs": "node scripts/surface-audit.cjs",
+    "e2e:pages": "node scripts/page-audit.cjs",
+    "e2e:workflows": "node scripts/workflow-audit.cjs"
+  },
+  "dependencies": {
+    "hono": "^4.13.19",
+    "lib0": "^0.2.119",
+    "yjs": "^13.6.33",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261024.1",
+    "puppeteer-core": "^25.16.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5",
+    "wrangler": "^4.163.0"
+  },
+  "overrides": {
+    "esbuild": "^0.25.0"
+  }
+}

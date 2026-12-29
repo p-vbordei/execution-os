@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence Register — PMTool</title>
+<style>
+  :root{
+    --bg:#faf6ef; --ink:#2b2722; --muted:#7a7065; --line:#e6ddcf; --card:#fffdf8;
+    --blue:#37708f; --amber:#bf7d2a; --green:#4d8759; --clay:#a8503c; --violet:#6a5a8c;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#191613; --ink:#e8e1d6; --muted:#9a9083; --line:#332e27; --card:#211d18; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+  main{max-width:880px;margin:0 auto;padding:48px 20px 96px}
+  .kick{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:600;display:flex;align-items:center;gap:10px}
+  .kick i{display:inline-block;width:26px;height:1px;background:var(--amber)}
+  h1{font-family:var(--serif);font-size:clamp(30px,6vw,46px);line-height:1.05;font-weight:600;margin:10px 0 8px;letter-spacing:-.02em}
+  .lede{color:var(--muted);max-width:36em;margin:0 0 8px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0 34px;font-size:13px;color:var(--muted)}
+  .legend b{font-weight:600;color:var(--ink)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+  .entry{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 16px}
+  .entry header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:10px}
+  .id{font-weight:700;font-variant-numeric:tabular-nums}
+  .type{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;color:var(--bg)}
+  .type.template{background:var(--blue)} .type.export{background:var(--blue)}
+  .type.receipt{background:var(--amber)} .type.report{background:var(--amber)}
+  .type.screenshot{background:var(--violet)} .type.other{background:var(--muted)}
+  .when{color:var(--muted);font-size:13.5px;margin-left:auto}
+  dl{display:grid;grid-template-columns:11em 1fr;gap:6px 16px;margin:0}
+  dt{color:var(--muted);font-size:13.5px;padding-top:1px}
+  dd{margin:0}
+  .changed{border-left:3px solid var(--green);padding-left:10px}
+  .open{border-left:3px solid var(--clay);padding-left:10px}
+  code{font-size:.92em}
+  @media (max-width:560px){ dl{grid-template-columns:1fr} dt{margin-top:8px} }
+</style>
+</head>
+<body>
+<main>
+  <p class="kick"><i></i>Registrul de evidențe</p>
+  <h1>Ce ne-a dat business-ul<br>și ce a schimbat</h1>
+  <p class="lede">O intrare per artefact primit — repo de referință, bundle de know-how, documentație.
+  nimic nu e absorbit în tăcere: fiecare intrare spune de unde vine, cărui proces/cub îi aparține și
+  exact ce a schimbat în model. Artefactele brute stau în <code>../</code> (clonele) și în knowledge base.</p>
+
+  <p class="legend">
+    <span><span class="dot" style="background:var(--blue)"></span><b>albastru</b> formă de date / contract</span>
+    <span><span class="dot" style="background:var(--amber)"></span><b>amber</b> document de lucru</span>
+    <span><span class="dot" style="background:var(--violet)"></span><b>violet</b> sistem extern / know-how</span>
+    <span><span class="dot" style="background:var(--green)"></span><b>verde</b> integrat în model</span>
+    <span><span class="dot" style="background:var(--clay)"></span><b>roșu</b> întrebare deschisă</span>
+  </p>
+
+  <article class="entry">
+    <header>
+      <span class="id">EV-001</span>
+      <span class="type template">referință · cod sursă</span>
+      <span class="when">clonat 2026-08-15 · AFFiNE 0.27.0 (shallow)</span>
+    </header>
+    <dl>
+      <dt>Artefact</dt>        <dd>Repo-ul AFFiNE — <code>../AFFiNE/</code>. Frontend React+BlockSuite, server NestJS/Prisma/Postgres, nbstore.</dd>
+      <dt>Proces / cub</dt>    <dd>Sursa de adevăr pentru contractele frontend-ului: SYNC, BOARD, WORKSPACE, ASSETS, NAVIGATE.</dd>
+      <dt>Structură găsită</dt> <dd>~20 operații GraphQL; protocol Socket.IO <code>space:*</code> + awareness + <code>realtime:*</code>; blob REST; schema Prisma (~70 modele); auth REST cu cookie <code>affine_session</code>.</dd>
+      <dt>Ce a schimbat</dt>   <dd class="changed">A generat toate contractele din <code>contracts/</code>. Am decis să păstrăm frontend-ul și contractul, și să înlocuim backend-ul Node/Postgres cu Worker+DO+D1+R2. Referințele legale de licență au fost eliminate din clonă.</dd>
+      <dt>Întrebări deschise</dt><dd class="open">Cât din schema Prisma e strict necesar pentru meta doc-urilor? (portăm doar nucleul în D1.)</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <header>
+      <span class="id">EV-002</span>
+      <span class="type screenshot">know-how · platformă</span>
+      <span class="when">consultat 2026-08-15 · knowledge/Cloudflare (OKF bundle)</span>
+    </header>
+    <dl>
+      <dt>Artefact</dt>        <dd>Bundle-ul de capabilități Cloudflare — <code>~/Documents/knowledge/Cloudflare/</code> (Workers, D1, DO, R2, Hono, Hyperdrive, Containers).</dd>
+      <dt>Proces / cub</dt>    <dd>Fundamentul de platformă pentru toate cuburile; în special SYNC (DO) și ASSETS (R2).</dd>
+      <dt>Structură găsită</dt> <dd>Workers = isolate stateless; D1 = SQLite serverless; DO = actor tranzacțional per entitate; R2 = object storage zero-egress; Hono = framework Workers.</dd>
+      <dt>Ce a schimbat</dt>   <dd class="changed">A fixat mapping-ul de arhitectură: Worker stateless + DO-per-workspace + D1 + R2. A confirmat Hono ca strat de rutare.</dd>
+      <dt>Întrebări deschise</dt><dd class="open">Bundle-ul nu acoperă Zero Trust/Access (gap declarat) → completat prin EV-004.</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <header>
+      <span class="id">EV-003</span>
+      <span class="type screenshot">know-how · pattern-uri</span>
+      <span class="when">consultat 2026-08-15 · knowledge/Cloudflare/patterns</span>
+    </header>
+    <dl>
+      <dt>Artefact</dt>        <dd><code>stateless-over-stateful.md</code> + <code>api-coverage-gap.md</code>.</dd>
+      <dt>Proces / cub</dt>    <dd>Guvernează întreaga arhitectură (unde voie să stea starea).</dd>
+      <dt>Structură găsită</dt> <dd>Pattern oficial: „caller stateless / stateful named object” — multiplayer &amp; coordonare → Durable Object per entitate. Static Assets + <code>run_worker_first</code> pentru SPA. Anti-pattern: global state în Worker.</dd>
+      <dt>Ce a schimbat</dt>   <dd class="changed">A validat DO-per-workspace ca pattern idiomat (nu o invenție). A deschis opțiunea de a servi SPA-ul din același Worker (Static Assets), consolidând frontend+API.</dd>
+      <dt>Întrebări deschise</dt><dd class="open">—</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <header>
+      <span class="id">EV-004</span>
+      <span class="type screenshot">know-how · identitate</span>
+      <span class="when">fetch-uit 2026-08-15 · developers.cloudflare.com (Access)</span>
+    </header>
+    <dl>
+      <dt>Artefact</dt>        <dd>Docurile Cloudflare Access: <i>Authorization cookie</i> + <i>Service tokens</i>.</dd>
+      <dt>Proces / cub</dt>    <dd>Cubul ACCESS — delegarea autentificării.</dd>
+      <dt>Structură găsită</dt> <dd>Access pune identitatea ca JWT în cookie <code>CF_Authorization</code> (per aplicație); se validează la origin; suportă SSO/OTP/OAuth; service tokens pentru automatizări.</dd>
+      <dt>Ce a schimbat</dt>   <dd class="changed">A fundamentat decizia «nu construim login»: Worker-ul citește JWT-ul Access, mapează emailul la un user D1. A eliminat nevoie de argon2/magic-link/sesiuni proprii.</dd>
+      <dt>Întrebări deschise</dt><dd class="open">Mecanica exactă a header-ului de identitate pe WebSocket upgrade (pentru DO) — de verificat în spike-ul P1.</dd>
+    </dl>
+  </article>
+
+  <article class="entry">
+    <header>
+      <span class="id">EV-005</span>
+      <span class="type template">referință · cod sursă</span>
+      <span class="when">clonat 2026-08-15 · Vikunja (server Go + frontend Vue)</span>
+    </header>
+    <dl>
+      <dt>Artefact</dt>        <dd>Repo-urile Vikunja — <code>../_reference/vikunja/</code>, <code>../_reference/vikunja-frontend/</code> (doar inspirație).</dd>
+      <dt>Proces / cub</dt>    <dd>Referință pentru domeniul PM (tasks, dependențe, Gantt) — relevant pentru CALENDAR și eventuale view-uri de board structurat.</dd>
+      <dt>Structură găsită</dt> <dd>Model de domeniu tasks→projects→relations; Gantt nativ în frontend-ul Vue.</dd>
+      <dt>Ce a schimbat</dt>   <dd class="changed">Inițial candidat la nucleul produsului; <b>de-prioritizat</b> când cerința a devenit «arată și funcționează ca AFFiNE». Rămâne doar referință pentru Gantt/PM.</dd>
+      <dt>Întrebări deschise</dt><dd class="open">Vrem un view Gantt/PM în PMTool? Dacă da, e un cub nou, după nucleu.</dd>
+    </dl>
+  </article>
+
+</main>
+</body>
+</html>

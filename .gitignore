@@ -1,0 +1,24 @@
+.DS_Store
+app/node_modules/
+app/.wrangler/
+app/.mf/
+app/dist/
+*.log
+.env*
+!.env.example
+.dev.vars*
+# Vendored reference clones (831M+) — local inspiration only, never commit
+_reference/
+AFFiNE/
+vikunja/
+vikunja-frontend/
+
+# Ephemeral teamwork run logs
+.agents/teamwork_preview_*
+.agents/sentinel_*
+.agents/ORIGINAL_REQUEST.md
+.agents/TEST_INFRA.md
+.agents/TEST_READY.md
+TEST_INFRA.md
+TEST_READY.md
+

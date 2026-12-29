@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="layerTop" x1="16" y1="8" x2="48" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <linearGradient id="layerMid" x1="16" y1="22" x2="48" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <linearGradient id="layerBot" x1="16" y1="36" x2="48" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#f59e0b" flood-opacity="0.4" />
+    </filter>
+  </defs>
+  
+  <rect width="64" height="64" rx="14" fill="#090b0e" />
+  <rect width="62" height="62" x="1" y="1" rx="13" stroke="rgba(245,158,11,0.25)" stroke-width="1.5" />
+  
+  <g filter="url(#glow)">
+    <!-- Bottom Isometric Tier -->
+    <path d="M32 53 L13 43.5 L13 39.5 L32 49 L51 39.5 L51 43.5 Z" fill="url(#layerBot)" />
+    <!-- Middle Tier -->
+    <path d="M32 41 L13 31.5 L13 27.5 L32 37 L51 27.5 L51 31.5 Z" fill="url(#layerMid)" opacity="0.95" />
+    <!-- Top Isometric Hex / Rhombus -->
+    <polygon points="32,11 51,21.5 32,32 13,21.5" fill="url(#layerTop)" />
+    <!-- Top Layer Bevel Under -->
+    <path d="M13 21.5 L13 25 L32 35.5 L51 25 L51 21.5 L32 32 Z" fill="#b45309" opacity="0.85" />
+    <!-- Core Luminous Dot -->
+    <circle cx="32" cy="21.5" r="3.2" fill="#ffffff" opacity="0.95" />
+  </g>
+</svg>

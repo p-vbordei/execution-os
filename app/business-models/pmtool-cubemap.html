@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMTool — cubemap: cuburi, contracte, arhitectură</title>
+<style>
+  :root{
+    --bg:#faf8f3; --surface:#ffffff; --ink:#2a2722; --muted:#6f6d64; --faint:#a6a399;
+    --line:#e6e2d8;
+    --amber:#bf7d2a; --amber-s:#f6ebd7; --blue:#37708f; --blue-s:#e2eef3;
+    --green:#4d8759; --green-s:#e3f0e5; --clay:#b14d3b; --clay-s:#f6e3dd;
+    --violet:#6a5a8c; --violet-s:#ece6f4;
+    --serif:"Iowan Old Style",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#161512; --surface:#211f1a; --ink:#ece8dd; --muted:#a8a59a; --faint:#76736a;
+      --line:#322f28;
+      --amber:#dba055; --amber-s:#352a18; --blue:#7fb6d2; --blue-s:#1f2e37;
+      --green:#8cc79a; --green-s:#1d3324; --clay:#d77f6b; --clay-s:#37241f;
+      --violet:#b3a4d6; --violet-s:#282138; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+  #bar{position:fixed;top:0;left:0;height:3px;background:var(--amber);width:0;z-index:50;transition:width .1s linear}
+  #rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:11px}
+  #rail a{width:9px;height:9px;border-radius:50%;background:var(--line);border:1px solid var(--faint);display:block;transition:all .2s}
+  #rail a.on{background:var(--amber);border-color:var(--amber);transform:scale(1.35)}
+  #rail a span{position:absolute;right:18px;white-space:nowrap;font-size:11px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 7px;opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .15s}
+  #rail a:hover span{opacity:1}
+  @media (max-width:1080px){#rail{display:none}}
+
+  .chap{max-width:820px;margin:0 auto;padding:78px 28px;min-height:62vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line)}
+  .chap:first-of-type{border-top:none}
+  .kick{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .kick i{display:inline-block;width:26px;height:1px;background:var(--amber)}
+  h1{font-family:var(--serif);font-size:clamp(40px,8vw,72px);line-height:1.03;font-weight:600;margin:0 0 18px;letter-spacing:-.02em}
+  h2{font-family:var(--serif);font-size:clamp(27px,4.6vw,40px);line-height:1.12;font-weight:600;margin:0 0 14px;letter-spacing:-.01em}
+  .lede{font-family:var(--serif);font-size:clamp(19px,2.4vw,23px);line-height:1.5;color:var(--ink);max-width:30em;margin:0 0 6px}
+  .cap{font-size:16px;color:var(--muted);max-width:36em;margin:14px 0 0}
+  .cap b{color:var(--ink);font-weight:600}
+  figure{margin:30px 0 0}
+  svg{width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px}
+  figcaption{font-size:13.5px;color:var(--faint);margin-top:10px;text-align:center}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  .hero{min-height:88vh}
+  .scroll-hint{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);margin-top:48px}
+
+  .box{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+  .amber{fill:var(--amber-s);stroke:var(--amber);stroke-width:1.2}
+  .blue{fill:var(--blue-s);stroke:var(--blue);stroke-width:1.2}
+  .green{fill:var(--green-s);stroke:var(--green);stroke-width:1.2}
+  .clay{fill:var(--clay-s);stroke:var(--clay);stroke-width:1.2}
+  .violet{fill:var(--violet-s);stroke:var(--violet);stroke-width:1.2}
+  text{font-family:var(--sans);fill:var(--ink)}
+  .t{font-size:14px} .ts{font-size:12px;fill:var(--muted)} .tb{font-size:14px;font-weight:600}
+  .lab{font-size:12px;fill:var(--muted)}
+  .t-amber{fill:var(--amber)} .t-blue{fill:var(--blue)} .t-green{fill:var(--green)} .t-clay{fill:var(--clay)} .t-violet{fill:var(--violet)}
+  .arr{stroke:var(--faint);stroke-width:1.6;fill:none}
+  .flow{stroke:var(--blue);stroke-width:2.6;fill:none}
+  .dash{stroke-dasharray:5 4}
+  .strike{stroke:var(--clay);stroke-width:2}
+
+  /* cube cards (HTML) */
+  .cubes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:26px}
+  .cube{background:var(--surface);border:1px solid var(--line);border-left-width:4px;border-radius:12px;padding:16px 16px 14px}
+  .cube h3{margin:0 0 4px;font-size:15.5px;font-weight:700;letter-spacing:.01em}
+  .cube .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:600}
+  .cube p{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+  .cube .acc{margin-top:10px;font-size:12.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+  .cube .acc b{color:var(--green)}
+  .c-amber{border-left-color:var(--amber)} .c-blue{border-left-color:var(--blue)}
+  .c-green{border-left-color:var(--green)} .c-violet{border-left-color:var(--violet)}
+  .c-clay{border-left-color:var(--clay)} .c-faint{border-left-color:var(--faint);opacity:.75}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:12.5px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="rail">
+  <a href="#hero" data-l="0"><span>PMTool</span></a>
+  <a href="#c1" data-l="1"><span>Cererea</span></a>
+  <a href="#c2" data-l="2"><span>Cuburile</span></a>
+  <a href="#c3" data-l="3"><span>Arhitectura</span></a>
+  <a href="#c3d" data-l="3.5"><span>Desktop-first</span></a>
+  <a href="#c4" data-l="4"><span>Sincronizarea</span></a>
+  <a href="#c5" data-l="5"><span>Contractele</span></a>
+  <a href="#c6" data-l="6"><span>Cuburile detaliate</span></a>
+  <a href="#c7" data-l="7"><span>Identitatea</span></a>
+  <a href="#c8" data-l="8"><span>Drumul</span></a>
+</div>
+
+<!-- HERO -->
+<section class="chap hero" id="hero">
+  <div class="kick reveal"><i></i>cubemap · o hartă funcțională</div>
+  <h1 class="reveal">Un board în care<br>încap toți —<br>și nu se pierde nimic.</h1>
+  <p class="lede reveal">PMTool e un spațiu de lucru multi-user care <b>arată și funcționează ca AFFiNE</b>: documente, board edgeless, totul sincronizat live. Construit nativ pe Cloudflare, fără să reinventăm login-ul, plățile sau admin-ul.</p>
+  <figure class="reveal">
+    <svg viewBox="0 0 820 250" role="img" aria-label="Doi oameni editează același board; boardul se sincronizează într-un cub PMTool.">
+      <!-- actors -->
+      <circle cx="80" cy="80" r="20" class="amber"/><text class="ts" x="80" y="122" text-anchor="middle">Ana</text>
+      <circle cx="80" cy="180" r="20" class="blue"/><text class="ts" x="80" y="222" text-anchor="middle">Vlad</text>
+      <!-- board -->
+      <rect x="230" y="55" width="250" height="150" rx="12" class="box"/>
+      <rect x="252" y="78" width="70" height="40" rx="6" class="blue"/>
+      <rect x="338" y="92" width="86" height="30" rx="6" class="amber"/>
+      <rect x="262" y="140" width="120" height="26" rx="6" class="green"/>
+      <path d="M420 70 l14 6 -14 6 z" fill="var(--amber)"/>
+      <path d="M400 168 l14 6 -14 6 z" fill="var(--blue)"/>
+      <text class="ts" x="355" y="228" text-anchor="middle">board-ul partajat (Yjs)</text>
+      <!-- arrows -->
+      <line class="arr" x1="102" y1="82" x2="226" y2="100" marker-end="url(#mh)"/>
+      <line class="arr" x1="102" y1="178" x2="226" y2="160" marker-end="url(#mh)"/>
+      <line class="arr" x1="484" y1="130" x2="582" y2="130" marker-end="url(#mh)"/>
+      <!-- cube -->
+      <g transform="translate(660,130)">
+        <polygon points="-50,-28 0,-54 50,-28 0,-2" class="amber"/>
+        <polygon points="-50,-28 -50,30 0,56 0,-2" fill="var(--blue-s)" stroke="var(--blue)" stroke-width="1.2"/>
+        <polygon points="50,-28 50,30 0,56 0,-2" fill="var(--green-s)" stroke="var(--green)" stroke-width="1.2"/>
+        <text class="tb" x="0" y="86" text-anchor="middle">PMTool</text>
+      </g>
+      <defs><marker id="mh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--faint)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    </svg>
+  </figure>
+  <div class="scroll-hint reveal">derulează ↓</div>
+</section>
+
+<!-- C1: THE REQUIREMENT -->
+<section class="chap" id="c1">
+  <div class="kick reveal"><i></i>capitolul 1 · cererea</div>
+  <h2 class="reveal">«Să arate ca AFFiNE. Să funcționeze ca AFFiNE.»</h2>
+  <p class="cap reveal">Cerinta e clară și tăioasă: păstrăm <b>experiența AFFiNE</b> (board, documente, sync) și o facem <b>multi-user pe Cloudflare</b>. La fel de clar e ce <b>nu</b> ne interesează: nu construim login (îl luăm de la Cloudflare), nu plăți, nu admin, nu AI copilot. Calendarul poate veni mai târziu.</p>
+  <figure class="reveal">
+    <svg viewBox="0 0 820 330" role="img" aria-label="Două coloane: ce păstrăm (verde) și ce tăiem (roșu).">
+      <text class="tb t-green" x="200" y="40" text-anchor="middle">PĂSTRĂM — nucleul produsului</text>
+      <text class="tb t-clay" x="615" y="40" text-anchor="middle">TĂIEM — nu ne interesează</text>
+      <line class="arr" x1="410" y1="30" x2="410" y2="300"/>
+      <!-- keep -->
+      <g>
+        <rect x="60" y="60" width="280" height="42" rx="9" class="green"/><text class="t" x="200" y="86" text-anchor="middle">board edgeless (canvas-ul AFFiNE)</text>
+        <rect x="60" y="112" width="280" height="42" rx="9" class="green"/><text class="t" x="200" y="138" text-anchor="middle">documente + sync live (Yjs)</text>
+        <rect x="60" y="164" width="280" height="42" rx="9" class="green"/><text class="t" x="200" y="190" text-anchor="middle">multi-user · workspaces · membri</text>
+        <rect x="60" y="216" width="280" height="42" rx="9" class="green"/><text class="t" x="200" y="242" text-anchor="middle">MCP — acces pentru agenți AI</text>
+        <rect x="60" y="268" width="280" height="42" rx="9" class="box" stroke-dasharray="5 4"/><text class="ts" x="200" y="294" text-anchor="middle">calendar (mai târziu, opțional)</text>
+      </g>
+      <!-- cut -->
+      <g>
+        <rect x="470" y="60" width="290" height="42" rx="9" class="clay"/><text class="t" x="615" y="86" text-anchor="middle">login / parole — &gt; Cloudflare Access</text>
+        <rect x="470" y="112" width="290" height="42" rx="9" class="clay"/><text class="t" x="615" y="138" text-anchor="middle">plăți · Stripe · abonamente · licențe</text>
+        <rect x="470" y="164" width="290" height="42" rx="9" class="clay"/><text class="t" x="615" y="190" text-anchor="middle">admin · statistici · dashboard-uri</text>
+        <rect x="470" y="216" width="290" height="42" rx="9" class="clay"/><text class="t" x="615" y="242" text-anchor="middle">AI copilot · embeddings · pgvector</text>
+        <rect x="470" y="268" width="290" height="42" rx="9" class="clay"/><text class="t" x="615" y="294" text-anchor="middle">apps native (iOS/Android/Electron)</text>
+      </g>
+    </svg>
+    <figcaption>Tăieturile sunt decizii de business, nu limitări tehnice — ele țin produsul mic și concentrat.</figcaption>
+  </figure>
+</section>
+
+<!-- C2: CAPABILITY MAP / CUBES -->
+<section class="chap" id="c2">
+  <div class="kick reveal"><i></i>capitolul 2 · harta capabilităților (L1 Macro)</div>
+  <h2 class="reveal">Produsul, descompus în cuburi.</h2>
+  <p class="cap reveal">Fiecare capabilitate de business devine un <b>cub</b> — poveste, politici, contracte, fakes. În centru e <b>SYNC</b>: inima produsului. Restul orbitează în jurul lui. Culorile codifică tipul de capabilitate.</p>
+  <figure class="reveal">
+    <svg viewBox="0 0 820 430" role="img" aria-label="Constelație de cuburi: SYNC în centru, înconjurat de BOARD, WORKSPACE, ACCESS, ASSETS, NAVIGATE, MCP, CALENDAR.">
+      <!-- connectors to core -->
+      <g class="arr dash">
+        <line x1="175" y1="105" x2="345" y2="185"/>
+        <line x1="640" y1="105" x2="475" y2="185"/>
+        <line x1="140" y1="235" x2="330" y2="215"/>
+        <line x1="675" y1="235" x2="490" y2="215"/>
+        <line x1="205" y1="360" x2="360" y2="245"/>
+        <line x1="610" y1="360" x2="465" y2="245"/>
+      </g>
+      <!-- SYNC core (focal) -->
+      <rect x="330" y="175" width="160" height="80" rx="12" class="amber" stroke-width="2"/>
+      <text class="tb t-amber" x="410" y="208" text-anchor="middle" font-size="17">SYNC</text>
+      <text class="ts" x="410" y="228" text-anchor="middle">multi-user, un singur board</text>
+      <text class="ts" x="410" y="244" text-anchor="middle">fără conflicte</text>
+      <!-- satellites -->
+      <rect x="95" y="62" width="160" height="56" rx="10" class="blue"/><text class="tb" x="175" y="86" text-anchor="middle">BOARD</text><text class="ts" x="175" y="104" text-anchor="middle">canvas-ul AFFiNE</text>
+      <rect x="560" y="62" width="170" height="56" rx="10" class="green"/><text class="tb" x="645" y="86" text-anchor="middle">WORKSPACE</text><text class="ts" x="645" y="104" text-anchor="middle">spații + membri</text>
+      <rect x="60" y="205" width="150" height="56" rx="10" class="violet"/><text class="tb" x="135" y="229" text-anchor="middle">ACCESS</text><text class="ts" x="135" y="247" text-anchor="middle">identitate (CF)</text>
+      <rect x="610" y="205" width="150" height="56" rx="10" class="blue"/><text class="tb" x="685" y="229" text-anchor="middle">ASSETS</text><text class="ts" x="685" y="247" text-anchor="middle">blob-uri (R2)</text>
+      <rect x="120" y="335" width="170" height="56" rx="10" class="blue"/><text class="tb" x="205" y="359" text-anchor="middle">NAVIGATE</text><text class="ts" x="205" y="377" text-anchor="middle">meta, listă, căutare</text>
+      <rect x="530" y="335" width="160" height="56" rx="10" class="violet"/><text class="tb" x="610" y="359" text-anchor="middle">MCP</text><text class="ts" x="610" y="377" text-anchor="middle">agenți AI</text>
+      <rect x="330" y="345" width="160" height="50" rx="10" class="box" stroke-dasharray="5 4"/><text class="ts" x="410" y="368" text-anchor="middle">CALENDAR</text><text class="ts" x="410" y="384" text-anchor="middle">mai târziu</text>
+    </svg>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--amber)"></i>acțiune / compute</span>
+      <span><i class="sw" style="background:var(--blue)"></i>date / informație</span>
+      <span><i class="sw" style="background:var(--green)"></i>stare sigură / succes</span>
+      <span><i class="sw" style="background:var(--violet)"></i>extern / AI</span>
+      <span><i class="sw" style="background:var(--clay)"></i>risc / tăiat</span>
+    </div>
+  </figure>
+</section>
+
+<!-- C3: ARCHITECTURE -->
+<section class="chap" id="c3">
+  <div class="kick reveal"><i></i>capitolul 3 · arhitectura (L2 Meso)</div>
+  <h2 class="reveal">Caller stateless, obiect cu stare. Split-ul idiomat.</h2>
+  <p class="cap reveal">Cloudflare Workers e <b>stateless</b> prin construcție — un isolate nu are voie să țină stare. Pattern-ul oficial rezolvă exact cazul nostru: <b>Worker-ul rămâne fără stare</b>, iar sincronizarea multi-user (actor per workspace) merge într-un <b>Durable Object</b>. Datele globale stau în D1, octeții în R2, identitatea la Access.</p>
+  <figure class="reveal">
+    <svg viewBox="0 0 820 470" role="img" aria-label="Access → SPA → Worker stateless → DO/D1/R2; MCP lângă Worker.">
+      <!-- Access -->
+      <rect x="40" y="195" width="170" height="64" rx="10" class="violet"/><text class="tb t-violet" x="125" y="222" text-anchor="middle">Cloudflare Access</text><text class="ts" x="125" y="240" text-anchor="middle">poarta de identitate</text>
+      <!-- SPA -->
+      <rect x="40" y="60" width="170" height="72" rx="10" class="blue"/><text class="tb" x="125" y="90" text-anchor="middle">Frontend SPA</text><text class="ts" x="125" y="108" text-anchor="middle">@affine/web · Static Assets</text>
+      <!-- Worker -->
+      <rect x="300" y="140" width="180" height="92" rx="12" class="amber" stroke-width="2"/><text class="tb t-amber" x="390" y="172" text-anchor="middle">API Worker (Hono)</text><text class="ts" x="390" y="192" text-anchor="middle">stateless · /graphql · REST</text><text class="ts" x="390" y="210" text-anchor="middle">routează WS către DO</text>
+      <!-- MCP -->
+      <rect x="580" y="40" width="190" height="62" rx="10" class="violet"/><text class="tb t-violet" x="675" y="66" text-anchor="middle">MCP gateway</text><text class="ts" x="675" y="84" text-anchor="middle">resurse + tool-uri</text>
+      <!-- DO focal -->
+      <rect x="580" y="140" width="200" height="92" rx="12" class="green" stroke-width="2"/><text class="tb t-green" x="680" y="172" text-anchor="middle">WorkspaceSync DO</text><text class="ts" x="680" y="192" text-anchor="middle">unul per workspace</text><text class="ts" x="680" y="210" text-anchor="middle">cameră Yjs (cu stare)</text>
+      <!-- D1 -->
+      <rect x="300" y="320" width="170" height="62" rx="10" class="blue"/><text class="tb" x="385" y="346" text-anchor="middle">D1</text><text class="ts" x="385" y="364" text-anchor="middle">users · workspaces · meta</text>
+      <!-- R2 -->
+      <rect x="520" y="320" width="160" height="62" rx="10" class="blue"/><text class="tb" x="600" y="346" text-anchor="middle">R2</text><text class="ts" x="600" y="364" text-anchor="middle">octeți blob</text>
+      <!-- arrows -->
+      <line class="arr" x1="125" y1="132" x2="320" y2="150" marker-end="url(#ma)"/>
+      <line class="arr" x1="210" y1="222" x2="298" y2="196" marker-end="url(#ma)"/>
+      <line class="arr" x1="480" y1="165" x2="578" y2="175" marker-end="url(#ma)"/>
+      <line class="arr" x1="430" y1="140" x2="620" y2="104" marker-end="url(#ma)"/>
+      <line class="arr" x1="380" y1="232" x2="383" y2="318" marker-end="url(#ma)"/>
+      <line class="arr" x1="450" y1="232" x2="560" y2="318" marker-end="url(#ma)"/>
+      <line class="arr dash" x1="640" y1="232" x2="470" y2="322" marker-end="url(#ma)"/>
+      <text class="lab" x="215" y="140">servit + API</text>
+      <text class="lab" x="240" y="216">identitate (JWT)</text>
+      <text class="lab" x="500" y="156">sync (WS)</text>
+      <text class="lab" x="505" y="116">MCP</text>
+      <text class="lab" x="345" y="280">GraphQL meta</text>
+      <text class="lab" x="500" y="290">blob bytes</text>
+      <text class="lab" x="545" y="282" text-anchor="end">write-back meta</text>
+      <!-- stateless/stateful band -->
+      <rect x="40" y="415" width="740" height="40" rx="9" class="box"/>
+      <text class="ts" x="410" y="440" text-anchor="middle"><tspan font-weight="600" fill="var(--amber)">stateless caller</tspan> (Worker)  ·  <tspan font-weight="600" fill="var(--green)">stateful named object</tspan> (DO)  ·  stare durabilă doar în D1/R2/DO</text>
+      <defs><marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--faint)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    </svg>
+    <figcaption>Sursa split-ului: playbook-ul <i>stateless-over-stateful</i> din know-how-ul Cloudflare — Durable Objects e „actorul per entitate” pentru multiplayer.</figcaption>
+  </figure>
+</section>
+
+<!-- C3D: DESKTOP-FIRST -->
+<section class="chap" id="c3d">
+  <div class="kick reveal"><i></i>capitolul 3½ · varianta desktop-first</div>
+  <h2 class="reveal">Două ferestre, un singur spate.</h2>
+  <p class="cap reveal">Putem face „ceva diferit”: un <b>desktop scris în Rust (Tauri)</b>, cu starea lui locală (SQLite), sincronizat prin Cloudflare. Nu rupe nimic: desktopul și web-ul sunt doar <b>doi clienți ai aceluiași backbone</b>. Rust e motorul (shell, stocare, sync prin <i>yrs</i>); pixelii care „arată ca AFFiNE” sunt UI-ul web rulat în webview. Cele trei cuburi din inimă — SYNC, BOARD, WORKSPACE — rămân intacte.</p>
+  <figure class="reveal">
+    <svg viewBox="0 0 820 420" role="img" aria-label="Desktop Tauri și Web, doi clienți ai aceluiași backbone Cloudflare; cuburile SYNC/BOARD/WORKSPACE păstrate.">
+      <!-- clients -->
+      <rect x="40" y="40" width="215" height="92" rx="12" class="amber" stroke-width="2"/><text class="tb t-amber" x="147" y="70" text-anchor="middle">Desktop · Tauri (Rust)</text><text class="ts" x="147" y="90" text-anchor="middle">webview: UI AFFiNE (BlockSuite)</text><text class="ts" x="147" y="108" text-anchor="middle">Rust: SQLite local + sync (yrs)</text>
+      <rect x="40" y="150" width="215" height="56" rx="10" class="blue"/><text class="tb" x="147" y="174" text-anchor="middle">Web (opțional)</text><text class="ts" x="147" y="192" text-anchor="middle">același UI, din browser</text>
+      <rect x="40" y="224" width="215" height="56" rx="10" class="violet"/><text class="tb t-violet" x="147" y="248" text-anchor="middle">Cloudflare Access</text><text class="ts" x="147" y="266" text-anchor="middle">identitate → JWT de aplicație</text>
+      <!-- backbone -->
+      <rect x="320" y="40" width="460" height="250" rx="14" class="box" stroke-width="1.6"/>
+      <text class="tb" x="550" y="64" text-anchor="middle">backbone Cloudflare (neschimbat)</text>
+      <rect x="340" y="84" width="160" height="62" rx="10" class="amber"/><text class="tb t-amber" x="420" y="110" text-anchor="middle">Worker</text><text class="ts" x="420" y="128" text-anchor="middle">stateless</text>
+      <rect x="560" y="84" width="200" height="62" rx="10" class="green"/><text class="tb t-green" x="660" y="110" text-anchor="middle">WorkspaceSync DO</text><text class="ts" x="660" y="128" text-anchor="middle">cameră Yjs / workspace</text>
+      <rect x="340" y="196" width="160" height="62" rx="10" class="blue"/><text class="tb" x="420" y="222" text-anchor="middle">D1</text><text class="ts" x="420" y="240" text-anchor="middle">meta + membri</text>
+      <rect x="560" y="196" width="160" height="62" rx="10" class="blue"/><text class="tb" x="640" y="222" text-anchor="middle">R2</text><text class="ts" x="640" y="240" text-anchor="middle">blob-uri</text>
+      <!-- arrows clients -> worker -->
+      <line class="arr" x1="255" y1="86" x2="338" y2="108" marker-end="url(#md)"/>
+      <line class="arr" x1="255" y1="178" x2="338" y2="120" marker-end="url(#md)"/>
+      <line class="arr" x1="255" y1="252" x2="338" y2="132" marker-end="url(#md)"/>
+      <!-- worker internal -->
+      <line class="arr" x1="500" y1="115" x2="558" y2="115" marker-end="url(#md)"/>
+      <line class="arr" x1="420" y1="146" x2="420" y2="194" marker-end="url(#md)"/>
+      <line class="arr" x1="470" y1="146" x2="620" y2="194" marker-end="url(#md)"/>
+      <!-- preserved cubes -->
+      <rect x="320" y="330" width="140" height="52" rx="10" class="green"/><text class="tb t-green" x="390" y="352" text-anchor="middle">SYNC</text><text class="ts" x="390" y="370" text-anchor="middle">multi-user, live</text>
+      <rect x="480" y="330" width="140" height="52" rx="10" class="green"/><text class="tb t-green" x="550" y="352" text-anchor="middle">BOARD</text><text class="ts" x="550" y="370" text-anchor="middle">canvas edgeless</text>
+      <rect x="640" y="330" width="140" height="52" rx="10" class="green"/><text class="tb t-green" x="710" y="352" text-anchor="middle">WORKSPACE</text><text class="ts" x="710" y="370" text-anchor="middle">spații + membri</text>
+      <text class="lab" x="550" y="408" text-anchor="middle">aceleași trei cuburi, indiferent de client — ele trăiesc în backbone + motor, nu în browser</text>
+      <defs><marker id="md" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--faint)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    </svg>
+    <figcaption>Local-first: desktopul funcționează offline pe SQLite-ul lui; Cloudflare reconciliază stările între oameni și device-uri.</figcaption>
+  </figure>
+</section>
+
+<!-- C4: LIVE SYNC -->
+<section class="chap" id="c4">
+  <div class="kick reveal"><i></i>capitolul 4 · inima produsului</div>
+  <h2 class="reveal">Mulți oameni, un board, zero conflicte.</h2>
+  <p class="cap reveal">Ana și Vlad editează același doc. Fiecare browser împinge <b>update-uri Yjs</b> (base64) către <b>WorkspaceSync DO</b> — camera workspace-ului. DO-ul păstrează logul, difuzează update-urile către ceilalți și persistă starea. <b>Serverul nu îmbină niciodată</b> — clientul îmbină; serverul e un depozitar consistent + difuzor.</p>
+  <figure class="reveal">
+    <svg viewBox="0 0 820 400" role="img" aria-label="Două browsere trimit update-uri către un Durable Object care difuzează și persistă.">
+      <!-- browsers -->
+      <rect x="40" y="80" width="160" height="72" rx="10" class="amber"/><text class="tb" x="120" y="110" text-anchor="middle">browser · Ana</text><text class="ts" x="120" y="128" text-anchor="middle">nbstore + Y.Doc local</text>
+      <rect x="40" y="250" width="160" height="72" rx="10" class="blue"/><text class="tb" x="120" y="280" text-anchor="middle">browser · Vlad</text><text class="ts" x="120" y="298" text-anchor="middle">nbstore + Y.Doc local</text>
+      <!-- DO focal -->
+      <rect x="420" y="140" width="270" height="140" rx="14" class="green" stroke-width="2"/>
+      <text class="tb t-green" x="555" y="172" text-anchor="middle">WorkspaceSync DO</text>
+      <text class="ts" x="555" y="196" text-anchor="middle">Y.Doc per doc · log de update-uri</text>
+      <text class="ts" x="555" y="214" text-anchor="middle">difuzează către membri</text>
+      <text class="ts" x="555" y="232" text-anchor="middle">serveste diff-uri (stateVector)</text>
+      <!-- storage -->
+      <rect x="470" y="330" width="180" height="52" rx="9" class="blue"/><text class="tb" x="560" y="352" text-anchor="middle">DO storage</text><text class="ts" x="560" y="370" text-anchor="middle">snapshot-uri · durabil</text>
+      <!-- arrows -->
+      <line class="arr" x1="200" y1="105" x2="418" y2="175" marker-end="url(#ms)"/><text class="lab" x="290" y="128">push update</text>
+      <line class="arr" x1="418" y1="200" x2="202" y2="130" marker-end="url(#ms)"/><text class="lab" x="290" y="180">broadcast</text>
+      <line class="arr" x1="200" y1="285" x2="418" y2="245" marker-end="url(#ms)"/><text class="lab" x="290" y="290">push update</text>
+      <line class="arr" x1="418" y1="258" x2="202" y2="305" marker-end="url(#ms)"/><text class="lab" x="290" y="255">broadcast</text>
+      <line class="arr" x1="555" y1="280" x2="555" y2="328" marker-end="url(#ms)"/><text class="lab" x="600" y="310">persist</text>
+      <defs><marker id="ms" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--faint)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    </svg>
+    <figcaption>Contractul <code>space:*</code> (Socket.IO) — detaliat în <code>contracts/sync-protocol.md</code>.</figcaption>
+  </figure>
+</section>
+
+<!-- C5: CONTRACTS / SEAMS -->
+<section class="chap" id="c5">
+  <div class="kick reveal"><i></i>capitolul 5 · contractele (seams)</div>
+  <h2 class="reveal">Fiecare margine are un contract — și un fake.</h2>
+  <p class="cap reveal">Frontend-ul (nbstore) vorbește cu backend-ul prin <b>patru contracte</b>. Fiecare e o <b>cusătură (seam)</b>: un fake determinist o implementează primul, ca tot sistemul să ruleze offline, în CI. Implementarea reală trebuie să se potrivească fake-ului — altfel e bug.</p>
+  <figure class="reveal">
+    <svg viewBox="0 0 820 330" role="img" aria-label="Frontend → patru contracte (seams) → Fake (CI) și Real (prod).">
+      <rect x="40" y="125" width="160" height="80" rx="10" class="box"/><text class="tb" x="120" y="158" text-anchor="middle">frontend</text><text class="ts" x="120" y="176" text-anchor="middle">nbstore</text>
+      <line class="arr" x1="200" y1="165" x2="298" y2="165" marker-end="url(#mc)"/>
+      <!-- seam bundle -->
+      <rect x="300" y="55" width="190" height="220" rx="12" class="violet"/>
+      <text class="tb t-violet" x="395" y="82" text-anchor="middle">contracte</text>
+      <rect x="316" y="96" width="158" height="34" rx="7" fill="var(--surface)" stroke="var(--violet)"/><text class="ts" x="395" y="118" text-anchor="middle">GraphQL API</text>
+      <rect x="316" y="138" width="158" height="34" rx="7" fill="var(--surface)" stroke="var(--violet)"/><text class="ts" x="395" y="160" text-anchor="middle">Sync · space:*</text>
+      <rect x="316" y="180" width="158" height="34" rx="7" fill="var(--surface)" stroke="var(--violet)"/><text class="ts" x="395" y="202" text-anchor="middle">Blob REST</text>
+      <rect x="316" y="222" width="158" height="34" rx="7" fill="var(--surface)" stroke="var(--violet)"/><text class="ts" x="395" y="244" text-anchor="middle">MCP</text>
+      <!-- fake / real -->
+      <line class="arr" x1="490" y1="120" x2="578" y2="95" marker-end="url(#mc)"/>
+      <line class="arr" x1="490" y1="210" x2="578" y2="235" marker-end="url(#mc)"/>
+      <rect x="580" y="60" width="200" height="72" rx="10" class="green"/><text class="tb t-green" x="680" y="90" text-anchor="middle">Fakes — offline, CI</text><text class="ts" x="680" y="108" text-anchor="middle">date sintetice, deterministe</text>
+      <rect x="580" y="200" width="200" height="72" rx="10" class="amber"/><text class="tb t-amber" x="680" y="230" text-anchor="middle">Real — Worker·DO·D1·R2</text><text class="ts" x="680" y="248" text-anchor="middle">trebuie să potrivească fake-ul</text>
+      <text class="ts" x="535" y="100" text-anchor="middle">CI</text><text class="ts" x="535" y="232" text-anchor="middle">prod</text>
+      <defs><marker id="mc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--faint)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    </svg>
+    <figcaption>Fișiere: <code>contracts/graphql.schema.graphql</code> · <code>contracts/sync-protocol.md</code> · <code>contracts/blob-mcp.md</code>.</figcaption>
+  </figure>
+</section>
+
+<!-- C6: CUBES DETAILED -->
+<section class="chap" id="c6">
+  <div class="kick reveal"><i></i>capitolul 6 · cuburile, detaliate</div>
+  <h2 class="reveal">Fiecare cub: poveste + criteriu de acceptanță.</h2>
+  <p class="cap reveal">Un cub e gata de implementat când are povestea, contractul, fake-ul și criteriul de acceptanță. Acestea sunt cuburile PMTool, în ordinea valorii.</p>
+  <div class="cubes reveal">
+    <div class="cube c-amber"><span class="tag">SYNC · nucleul</span><h3>Sincronizare live</h3><p>Mai mulți oameni editează același doc fără conflicte. Yjs + un Durable Object per workspace.</p><div class="acc"><b>Acceptat când:</b> 2 browsere editează același doc și ambele văd schimbările &lt; 300ms.</div></div>
+    <div class="cube c-blue"><span class="tag">BOARD</span><h3>Canvas edgeless</h3><p>Experiența vizuală AFFiNE: block-uri, forme, note pe un canvas infinit. Moștenită din BlockSuite.</p><div class="acc"><b>Acceptat când:</b> board-ul redă și persistă aceleași block-uri ca AFFiNE.</div></div>
+    <div class="cube c-green"><span class="tag">WORKSPACE</span><h3>Spații &amp; membri</h3><p>Spații delimitate cu membri și permisiuni. Cine vede și cine poate edita ce.</p><div class="acc"><b>Acceptat când:</b> un membru vede doar workspaces-le din care face parte.</div></div>
+    <div class="cube c-violet"><span class="tag">ACCESS</span><h3>Identitate (Cloudflare)</h3><p>Nu construim login. Access autentifică; Worker-ul citește identitatea și o mapează la un user.</p><div class="acc"><b>Acceptat când:</b> un user autentificat prin Access e recunoscut, fără nicio parolă la noi.</div></div>
+    <div class="cube c-blue"><span class="tag">ASSETS</span><h3>Blob-uri</h3><p>Imagini și fișiere în documente. Octeții în R2, metadata în D1.</p><div class="acc"><b>Acceptat când:</b> o imagine încărcată apare în doc și supraviețuiește reîncărcării.</div></div>
+    <div class="cube c-blue"><span class="tag">NAVIGATE</span><h3>Meta &amp; listare</h3><p>Titluri, creat/modificat, lista de doc-uri, căutare de bază. GraphQL metadata.</p><div class="acc"><b>Acceptat când:</b> lista de doc-uri se încarcă cu titlu + autor + dată.</div></div>
+    <div class="cube c-violet"><span class="tag">MCP</span><h3>Gateway pentru agenți AI</h3><p>Resurse și tool-uri MCP ca agenții externi să citească/acționeze pe workspace, cu aceleași permisiuni.</p><div class="acc"><b>Acceptat când:</b> un agent listează doc-urile unui workspace prin MCP, respectând accesul.</div></div>
+    <div class="cube c-faint"><span class="tag">CALENDAR · târziu</span><h3>Calendar</h3><p>Programare și timeline pe lângă doc-uri. Amânat până când nucleul e solid.</p><div class="acc"><b>Acceptat când:</b> — (neevaluat încă).</div></div>
+  </div>
+</section>
+
+<!-- C7: AUTH OFFLOADED -->
+<section class="chap" id="c7">
+  <div class="kick reveal"><i></i>capitolul 7 · identitatea, delegată</div>
+  <h2 class="reveal">Nu construim login. Access e poarta.</h2>
+  <p class="cap reveal">Userul se autentifică o dată la <b>Cloudflare Access</b> (SSO, one-time-pin, OAuth). Access pune un <b>JWT în cookie-ul <code>CF_Authorization</code></b>; Worker-ul îl citește, mapează emailul la un rând de user în D1 și aplică apartenența la workspace. Tot ce înseamnă parole, argon2, magic-link, sesiuni — <b>dispare</b>.</p>
+  <figure class="reveal">
+    <svg viewBox="0 0 820 270" role="img" aria-label="User → Access → Worker citește identitatea; căsuța cu login e tăiată.">
+      <circle cx="75" cy="120" r="22" class="amber"/><text class="ts" x="75" y="164" text-anchor="middle">user</text>
+      <rect x="190" y="88" width="180" height="70" rx="10" class="violet"/><text class="tb t-violet" x="280" y="118" text-anchor="middle">Cloudflare Access</text><text class="ts" x="280" y="136" text-anchor="middle">SSO · OTP · OAuth</text>
+      <rect x="460" y="88" width="190" height="70" rx="10" class="amber"/><text class="tb t-amber" x="555" y="118" text-anchor="middle">Worker</text><text class="ts" x="555" y="136" text-anchor="middle">citește JWT → user D1</text>
+      <line class="arr" x1="99" y1="118" x2="188" y2="120" marker-end="url(#mi)"/><text class="lab" x="143" y="106">se loghează</text>
+      <line class="arr" x1="372" y1="122" x2="458" y2="122" marker-end="url(#mi)"/><text class="lab" x="415" y="108">CF_Authorization</text>
+      <line class="arr" x1="555" y1="158" x2="555" y2="196" marker-end="url(#mi)"/>
+      <rect x="480" y="198" width="150" height="44" rx="8" class="blue"/><text class="ts" x="555" y="224" text-anchor="middle">rând user în D1</text>
+      <!-- struck box -->
+      <rect x="190" y="198" width="250" height="44" rx="8" class="clay"/>
+      <text class="ts t-clay" x="315" y="216" text-anchor="middle">NU construim: parole · argon2</text>
+      <text class="ts t-clay" x="315" y="232" text-anchor="middle">magic-link · sesiuni</text>
+      <line class="strike" x1="196" y1="238" x2="434" y2="202"/>
+      <defs><marker id="mi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--faint)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    </svg>
+    <figcaption>Access = autentificare (cine ești). Worker = autorizare (la ce workspace ai acces). Acestea rămân separate.</figcaption>
+  </figure>
+</section>
+
+<!-- C8: THE PATH -->
+<section class="chap" id="c8">
+  <div class="kick reveal"><i></i>capitolul 8 · drumul</div>
+  <h2 class="reveal">Fake-uri primul. Un pas verde o dată.</h2>
+  <p class="cap reveal">Începem cu contractele și fake-urile lor, apoi <b>de-riskăm cele două necunoscute</b> (Socket.IO pe Durable Object și Yjs în DO) prin spike-uri mici. Abia apoi construim, fază cu fază, fiecare fază verde pe cont propriu.</p>
+  <figure class="reveal">
+    <svg viewBox="0 0 820 250" role="img" aria-label="Drum ascendent P0-P5; P1 (spike-uri) e marcat ca risc.">
+      <polyline class="flow" points="70,180 190,168 310,150 430,128 550,106 690,84" stroke="var(--green)"/>
+      <circle cx="70" cy="180" r="14" class="green"/><text class="tb t-green" x="70" y="185" text-anchor="middle" font-size="12">P0</text><text class="ts" x="70" y="214" text-anchor="middle">contracte</text><text class="ts" x="70" y="228" text-anchor="middle">+ fake-uri</text>
+      <circle cx="190" cy="168" r="14" class="clay"/><text class="tb t-clay" x="190" y="173" text-anchor="middle" font-size="12">P1</text><text class="ts" x="190" y="202" text-anchor="middle">spike-uri</text><text class="ts t-clay" x="190" y="216" text-anchor="middle">WS↔DO · Yjs</text>
+      <circle cx="310" cy="150" r="14" class="green"/><text class="tb t-green" x="310" y="155" text-anchor="middle" font-size="12">P2</text><text class="ts" x="310" y="184" text-anchor="middle">Access +</text><text class="ts" x="310" y="198" text-anchor="middle">workspaces</text>
+      <circle cx="430" cy="128" r="14" class="amber"/><text class="tb t-amber" x="430" y="133" text-anchor="middle" font-size="12">P3</text><text class="ts" x="430" y="162" text-anchor="middle">sync live</text><text class="ts" x="430" y="176" text-anchor="middle">(inima)</text>
+      <circle cx="550" cy="106" r="14" class="green"/><text class="tb t-green" x="550" y="111" text-anchor="middle" font-size="12">P4</text><text class="ts" x="550" y="140" text-anchor="middle">blob-uri</text><text class="ts" x="550" y="154" text-anchor="middle">+ MCP</text>
+      <circle cx="690" cy="84" r="14" class="green"/><text class="tb t-green" x="690" y="89" text-anchor="middle" font-size="12">P5</text><text class="ts" x="690" y="118" text-anchor="middle">polish +</text><text class="ts" x="690" y="132" text-anchor="middle">calendar</text>
+    </svg>
+    <figcaption>P1 e poarta: dacă spike-ul Socket.IO↔DO e prea dureros, trecem la un transport WebSocket-plain (fork minim la nbstore) — comportamentul rămâne identic.</figcaption>
+  </figure>
+  <p class="cap reveal" style="margin-top:28px"><b>Unde suntem:</b> designul e complet, end-to-end. Încă nu există cod de producție. Următorul pas e <b>P0→P1</b>: fake-urile și spike-urile de de-risk. De acolo, fiecare funcționalitate devine un cub.</p>
+  <p class="cap reveal" style="font-size:13px;color:var(--faint);margin-top:30px">PMTool · cubemap · fază de design · contracte în <code>contracts/</code> · decizii în <code>business-models/decisions.html</code></p>
+</section>
+
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  var reveals=[].slice.call(document.querySelectorAll('.reveal'));
+  var sections=[].slice.call(document.querySelectorAll('.chap'));
+  var dots=[].slice.call(document.querySelectorAll('#rail a'));
+  function onScroll(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+    bar.style.width=(p*100)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var ro=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in'); });
+  },{threshold:0.12});
+  reveals.forEach(function(el){ro.observe(el);});
+  var so=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        var id=e.target.id;
+        dots.forEach(function(d){ d.classList.toggle('on', d.getAttribute('href')==='#'+id); });
+      }
+    });
+  },{threshold:0.5});
+  sections.forEach(function(s){so.observe(s);});
+})();
+</script>
+</body>
+</html>

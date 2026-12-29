@@ -1,0 +1,778 @@
+/* ==========================================================================
+   EOS SCORECARD LUXURY DEVELOPER-GRADE STYLES (MATCHING SUCCESS.CO 1:1)
+   ========================================================================== */
+
+#panel-scorecard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background: var(--bg-app, #13141c);
+  color: var(--text-primary, #c0caf5);
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  font-family: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* --- Top Header Bar --- */
+.scorecard-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: var(--bg-sidebar, #1a1b26);
+  border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.07));
+  flex-shrink: 0;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.scorecard-header-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.scorecard-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.scorecard-brand-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scorecard-title-text {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+/* Cadence Tabs with Active Orange Underline matching Screenshot 1 */
+.scorecard-cadence-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.scorecard-cadence-tab {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  transition: color 0.15s ease;
+}
+
+.scorecard-cadence-tab:hover {
+  color: var(--text-primary);
+}
+
+.scorecard-cadence-tab.active {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.scorecard-cadence-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -13px;
+  left: 10px;
+  right: 10px;
+  height: 2px;
+  background: var(--brand-amber, #ea580c);
+  border-radius: 2px;
+}
+
+.scorecard-tab-count {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: var(--bg-surface-elevated, #1e2235);
+  color: var(--text-secondary, #94a3b8);
+  font-weight: 600;
+}
+
+.scorecard-cadence-tab.active .scorecard-tab-count {
+  background: var(--bg-surface-active, #252a42);
+  color: var(--text-primary, #cbd5e1);
+}
+
+/* Header Right Actions */
+.scorecard-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-scorecard-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-secondary, #cbd5e1);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-scorecard-action:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.btn-scorecard-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--brand-amber, #ea580c);
+  color: var(--brand-ink, #ffffff);
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: all 0.15s ease;
+}
+
+.btn-scorecard-add:hover {
+  background: var(--brand-amber-hover, #f97316);
+  box-shadow: 0 2px 8px var(--brand-amber-tint, rgba(234, 88, 12, 0.4));
+}
+
+/* --- Secondary Filter Sub-Bar --- */
+.scorecard-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  background: var(--bg-app, #08090a);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  flex-shrink: 0;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.scorecard-filter-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.scorecard-team-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-surface-elevated, #191c2b);
+  border: 1px solid var(--border-default, rgba(255, 255, 255, 0.1));
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  cursor: pointer;
+  color: var(--text-primary, #e2e8f0);
+}
+
+.scorecard-team-pill:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.scorecard-team-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #7c3aed;
+  color: var(--text-primary);
+}
+
+.scorecard-filter-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.scorecard-filter-icon-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.scorecard-filter-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scorecard-select-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-secondary);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.scorecard-select-btn:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.scorecard-select-btn.active {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+
+/* --- Spline Trend Chart Card --- */
+.scorecard-chart-container {
+  margin: 16px 24px 8px;
+  background: var(--bg-surface, #151826);
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+}
+
+.scorecard-chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 6px;
+}
+
+.scorecard-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.scorecard-legend-item:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.scorecard-legend-item.disabled {
+  opacity: 0.3;
+  text-decoration: line-through;
+}
+
+.scorecard-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.scorecard-svg-wrapper {
+  width: 100%;
+  height: 200px;
+  position: relative;
+}
+
+.scorecard-svg-chart {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* --- Scorecard Grid Matrix --- */
+.scorecard-table-wrapper {
+  margin: 14px 24px 32px;
+  background: var(--bg-surface, #141724);
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+  border-radius: 8px;
+  overflow-x: auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.scorecard-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+  text-align: left;
+}
+
+/* Table Header */
+.scorecard-table th {
+  padding: 8px 10px;
+  font-size: 11.5px;
+  border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+  border-right: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.05));
+  background: var(--bg-surface, #141724);
+  white-space: nowrap;
+  user-select: none;
+  color: var(--text-secondary, #94a3b8);
+}
+
+.scorecard-table th.col-title {
+  min-width: 260px;
+  width: 290px;
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  background: var(--bg-surface, #141724);
+  font-weight: 600;
+  color: var(--text-secondary, #94a3b8);
+  padding-left: 16px;
+}
+
+.scorecard-table th.col-goal {
+  min-width: 110px;
+  width: 120px;
+  text-align: right;
+  padding-right: 16px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.scorecard-table th.col-calc {
+  min-width: 80px;
+  width: 90px;
+  text-align: right;
+  padding-right: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.scorecard-table th.col-week {
+  min-width: 78px;
+  width: 82px;
+  text-align: center;
+  padding: 6px 4px;
+}
+
+.scorecard-th-month {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+.scorecard-th-days {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+/* Table Body Rows */
+.scorecard-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  white-space: nowrap;
+}
+
+/* Title Column Cell */
+.scorecard-table td.cell-title {
+  position: sticky;
+  left: 0;
+  background: var(--bg-surface, #141724);
+  z-index: 4;
+  border-right: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+  padding-left: 16px;
+}
+
+.scorecard-title-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scorecard-owner-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.scorecard-type-badge {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.badge-type-number {
+  background: #a7f3d0;
+  color: #065f46;
+}
+
+.badge-type-percentage {
+  background: #bae6fd;
+  color: #0369a1;
+}
+
+.badge-type-currency {
+  background: #fecaca;
+  color: #991b1b;
+}
+
+.badge-type-boolean {
+  background: #e9d5ff;
+  color: #6b21a8;
+}
+
+.badge-type-time {
+  background: #fef08a;
+  color: #854d0e;
+}
+
+.scorecard-title-text-main {
+  font-weight: 500;
+  color: var(--text-primary);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+}
+
+.scorecard-info-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  opacity: 0.6;
+  transition: opacity 0.15s ease;
+}
+
+.scorecard-info-btn:hover {
+  opacity: 1;
+  color: var(--text-primary);
+}
+
+/* Goal Column Cell (distinct blue color matching screenshots) */
+.scorecard-table td.cell-goal {
+  text-align: right;
+  padding-right: 16px;
+  font-weight: 600;
+  font-size: 12.5px;
+  color: #818cf8;
+}
+
+/* Average & Total Cells */
+.scorecard-table td.cell-calc {
+  text-align: right;
+  padding-right: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+
+/* Weekly Data Cells (Green vs Red) */
+.scorecard-table td.cell-data {
+  text-align: center;
+  font-weight: 500;
+  font-size: 12.5px;
+  cursor: pointer;
+  user-select: none;
+  padding: 6px 4px;
+  transition: opacity 0.1s ease;
+}
+
+.scorecard-table td.cell-data:hover {
+  outline: 2px solid #38bdf8;
+  outline-offset: -2px;
+  z-index: 2;
+}
+
+/* Solid pastel green matching Screenshot 1 & 3 */
+.scorecard-table td.cell-goal-hit {
+  background: #c6f6d5 !important;
+  color: #1a4731 !important;
+  font-weight: 600 !important;
+}
+
+/* Solid pastel red/pink matching Screenshot 1 & 3 */
+.scorecard-table td.cell-goal-miss {
+  background: #fed7d7 !important;
+  color: #742a2a !important;
+  font-weight: 600 !important;
+}
+
+/* Empty Cell */
+.scorecard-table td.cell-goal-empty {
+  background: transparent;
+  color: #475569;
+}
+
+/* Inline Edit Input */
+.scorecard-cell-input {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #ea580c;
+  border-radius: 3px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* --- Modals (Add Measurable & Import CSV matching Screenshot 2 & 4) --- */
+.scorecard-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scorecard-modal-dialog {
+  background: var(--bg-modal, var(--bg-surface-elevated, #171926));
+  border: 1px solid var(--border-default, rgba(255, 255, 255, 0.12));
+  border-radius: 10px;
+  width: 600px;
+  max-width: 94vw;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.scorecard-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.scorecard-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.scorecard-library-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-secondary);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.scorecard-library-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+.scorecard-modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.scorecard-modal-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 24px;
+}
+
+.scorecard-input-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.scorecard-input-field {
+  width: 100%;
+  background: var(--bg-surface, #11131e);
+  border: 1px solid var(--border-default, rgba(255, 255, 255, 0.1));
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: var(--text-primary, #ffffff);
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.scorecard-input-field:focus {
+  border-color: var(--brand-amber, #ea580c);
+}
+
+.scorecard-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  background: var(--bg-surface, #15181b);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* --- Scorecard Timeframe Dropdown --- */
+.scorecard-dropdown-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.scorecard-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 230px;
+  background: var(--bg-surface-elevated, #151824);
+  border: 1px solid var(--border-default, rgba(255, 255, 255, 0.12));
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  padding: 6px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.scorecard-dropdown-header {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted, #64748b);
+  padding: 6px 10px 4px 10px;
+}
+
+.scorecard-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary, #cbd5e1);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.scorecard-dropdown-item:hover {
+  background: var(--bg-surface-hover, rgba(255, 255, 255, 0.07));
+  color: var(--text-primary, #ffffff);
+}
+
+.scorecard-dropdown-item.active {
+  background: var(--brand-amber-tint, rgba(245, 158, 11, 0.15));
+  color: var(--brand-amber, #f59e0b);
+  font-weight: 600;
+}
+
+.scorecard-dropdown-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--border-subtle, rgba(255, 255, 255, 0.08));
+  color: var(--text-secondary, #94a3b8);
+}
+
+.scorecard-dropdown-badge.amber {
+  background: var(--brand-amber-tint, rgba(245, 158, 11, 0.2));
+  color: var(--brand-amber, #f59e0b);
+}
+
+.scorecard-table:has(.feedback-empty-state) { table-layout: fixed; }
+.scorecard-table:has(.feedback-empty-state) thead { display: none; }
+.scorecard-table-wrapper { flex-shrink: 0; box-shadow: none; }
+.scorecard-header-bar, .scorecard-filter-bar { gap: 12px; }
+
+@media (max-width: 900px) {
+  .scorecard-header-bar, .scorecard-filter-bar { padding: 12px 16px; }
+  .scorecard-header-left { flex-wrap: wrap; gap: 12px; min-width: 0; width: 100%; }
+  .scorecard-cadence-tabs { width: 100%; overflow-x: auto; }
+  .scorecard-cadence-tab { flex-shrink: 0; }
+  .scorecard-cadence-tab.active::after { bottom: 0; }
+  .scorecard-table-wrapper { margin: 16px; }
+  .scorecard-filter-left, .scorecard-filter-right { flex-wrap: wrap; }
+  .scorecard-table:has(.feedback-empty-state) td { padding: 16px 8px !important; }
+  .scorecard-modal-grid { grid-template-columns: minmax(0, 1fr); }
+  .scorecard-modal-grid > div { min-width: 0; }
+}
+
+.scorecard-import-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12.5px; }
+.scorecard-import-table th, .scorecard-import-table td { padding: 10px 8px; text-align: left; overflow-wrap: anywhere; border-bottom: 1px solid var(--border-subtle); }
+.scorecard-import-table th { color: var(--text-secondary); font-weight: 600; }
