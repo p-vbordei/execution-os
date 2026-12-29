@@ -46,7 +46,7 @@ describe('Crearea și editarea directă în Gantt', () => {
     });
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
     origin = `http://127.0.0.1:${server.address().port}`;
-    browser = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--no-sandbox', '--headless=new'], defaultViewport: { width: 1440, height: 900 } });
+    browser = await puppeteer.launch({ executablePath: (process.env.CHROME_PATH || ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find((p) => fs.existsSync(p))!), args: ['--no-sandbox', '--headless=new'], defaultViewport: { width: 1440, height: 900 } });
     page = await browser.newPage();
   });
   afterAll(async () => { await browser?.close(); await new Promise(resolve => server.close(resolve)); });
